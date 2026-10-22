@@ -11,4 +11,4 @@ Follow @.github/skills/cnc-dpm-builder/SKILL.md for every DPM task in this repos
 
 - Scaffold: `python3 scripts/scaffold.py --type cli|gnmi|snmp --name <kebab-name> --kpi <PascalCaseKpi>`
 - Verify: `scripts/validate_package.py`, `mvn clean package`, `scripts/smoke-test.sh`, `scripts/code-check.sh`
-- Never commit `lib/`, `*.jar`, IP addresses, hostnames or credentials.
+- `lib/` and `cisco-internal/` are Cisco proprietary (private repo). Never commit IP addresses, hostnames or credentials.

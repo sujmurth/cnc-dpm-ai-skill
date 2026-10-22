@@ -1,9 +1,10 @@
-# lib/ (not in Git)
+# lib/ - CISCO PROPRIETARY
 
-This folder holds Cisco libraries that are needed to **compile** and **test** DPM parsers.
-They are Cisco proprietary and are **not distributed with this repository**. `.gitignore` keeps them out of Git.
+This folder holds the Cisco libraries needed to **compile** and **test** DPM parsers, copied from a CNC 7.2
+performance service pod (`20.12.20047-SNAPSHOT`). They are committed to this **private** repository only.
+Do not publish them.
 
-Fill this folder from software you are already licensed to use:
+To refresh them for a different CNC release:
 
 | Option | Command | Result |
 |---|---|---|

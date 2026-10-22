@@ -11,8 +11,10 @@ checker, and gives a readable dashboard.
 
 ## Ground rules
 
-- Never add Cisco proprietary jars, CNC IP addresses, hostnames, serial numbers or credentials to tracked files.
-  Jars live only in the git-ignored `lib/`. Use `<cnc-host>` and `LAB-ROUTER` in docs and samples.
+- Cisco proprietary jars live only in `lib/` and `cisco-internal/` (this repo is private). Never copy them into
+  packages, and never add CNC IP addresses, hostnames, serial numbers or credentials to tracked files.
+  Use `<cnc-host>` and `LAB-ROUTER` in docs and samples.
+- `cisco-internal/DPM CX 7.1 Guide – Adding New KPIs.pdf` is the Cisco reference for DPM packages.
 - Do not invent device output. Ask the user to paste real output (CLI text, gNMI JSON, or SNMP walk) and save it
   under `src/test/resources/`. If they cannot, label the sample as illustrative in the README.
 - Keep the package small: one feature, one policy, and few chart series (see "Dashboard rules").

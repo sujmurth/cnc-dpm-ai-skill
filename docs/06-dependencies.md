@@ -2,13 +2,14 @@
 
 ## What this repository contains
 
-Only original work: skill text, docs, templates, example sources, sample outputs (sanitised) and helper
-scripts. It contains **no Cisco binaries** and no Cisco confidential documents.
+Original work (skill text, docs, templates, example sources, sanitised samples and helper scripts), plus
+**Cisco proprietary libraries** in `lib/` and `cisco-internal/cx-starter-lib/`, and the **Cisco Confidential**
+DPM CX 7.1 guide in `cisco-internal/`. Keep the repository private.
 
-## Cisco proprietary (not included, never commit)
+## Cisco proprietary (included in this private repo)
 
-These are part of Cisco Crosswork Network Controller. Use them only under your CNC licence. Copy them from your
-own CNC with `scripts/fetch-cnc-libs.sh`, or from a Cisco CX DPM starter project with `scripts/use-local-libs.sh`.
+These are part of Cisco Crosswork Network Controller. To refresh them for another release, copy them from a
+CNC with `scripts/fetch-cnc-libs.sh`, or from a CX DPM starter project with `scripts/use-local-libs.sh`.
 
 | Jar | Used for | Where it is on CNC |
 |---|---|---|

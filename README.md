@@ -9,9 +9,9 @@ by describing what you want to an AI coding assistant in **VS Code (GitHub Copil
 The assistant follows the skill in this repo to scaffold the Maven project, write the device profile, policy
 and Java parser, add a smoke test from real device output, build the `.tar.gz`, and run CNC's code checker.
 
-> **Not an official Cisco product.** This is a community project. It contains no Cisco proprietary
-> libraries or Cisco confidential documents. You need your own licensed CNC to build and run packages.
-> Test every package in a lab before production use.
+> **PRIVATE - CISCO INTERNAL.** This repository includes Cisco proprietary libraries (`lib/`,
+> `cisco-internal/cx-starter-lib/`) and a Cisco Confidential guide (`cisco-internal/`). Do not make it public
+> or share it outside Cisco. Not an official Cisco product. Test every package in a lab before production use.
 
 ## What is in the repo
 
@@ -24,7 +24,8 @@ and Java parser, add a smoke test from real device output, build the `.tar.gz`, 
 | [examples/](examples) | Real packages built and validated on a lab CNC 7.2 with Cisco 8000 routers |
 | [scripts/](scripts) | Library fetch, scaffold, validate, smoke test and code check helpers |
 | [docs/](docs) | Step-by-step guides (start with the [VS Code guide](docs/01-vscode-guide.md)) |
-| `lib/` | **Empty in Git.** Holds Cisco jars that you copy from your own CNC |
+| [lib/](lib) | Cisco parser API, code checker and runtime jars (CNC 7.2, `20.12.20047-SNAPSHOT`). **Cisco proprietary** |
+| [cisco-internal/](cisco-internal) | DPM CX 7.1 guide (Cisco Confidential) and CX starter jars (`20.12.20045`) |
 
 ### Examples
 
@@ -43,8 +44,8 @@ GitHub Copilot (or Cursor or Claude Code).
 git clone https://github.com/sujmurth/cnc-dpm-ai-skill.git
 cd cnc-dpm-ai-skill
 
-# 1. Copy the Cisco parser libraries from YOUR CNC into lib/ (git-ignored)
-scripts/fetch-cnc-libs.sh <cnc-host> cw-admin
+# 1. lib/ already holds the CNC 7.2 libraries. For another CNC release, refresh them:
+#    scripts/fetch-cnc-libs.sh <cnc-host> cw-admin
 
 # 2. Prove the tool chain works
 mvn -q -f templates/cli/pom.xml clean package
