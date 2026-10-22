@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.example.cnc.dpm</groupId>
+    <artifactId>pm_example-gnmi</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <properties>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- Cisco DPM libraries are not in this repository. See docs/06-dependencies.md. -->
+        <dpm.lib.dir>${project.basedir}/../../lib</dpm.lib.dir>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.cisco.epnm.performance</groupId>
+            <artifactId>parser-api</artifactId>
+            <version>local</version>
+            <scope>system</scope>
+            <systemPath>${dpm.lib.dir}/parser-api.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>com.cisco.epnm.performance</groupId>
+            <artifactId>performance-misc</artifactId>
+            <version>local</version>
+            <scope>system</scope>
+            <systemPath>${dpm.lib.dir}/performance-misc.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>com.cisco.epnm.performance</groupId>
+            <artifactId>performance-models</artifactId>
+            <version>local</version>
+            <scope>system</scope>
+            <systemPath>${dpm.lib.dir}/performance-models.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>2.19.2</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>1.7.29</version>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <release>17</release>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-assembly-plugin</artifactId>
+                <version>3.6.0</version>
+                <configuration>
+                    <descriptors>
+                        <descriptor>src/assembly/distribution.xml</descriptor>
+                        <descriptor>src/assembly/distribution-targz.xml</descriptor>
+                    </descriptors>
+                    <finalName>${project.artifactId}-${project.version}</finalName>
+                    <appendAssemblyId>false</appendAssemblyId>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>make-assembly</id>
+                        <phase>package</phase>
+                        <goals><goal>single</goal></goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

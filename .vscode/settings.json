@@ -1,0 +1,8 @@
+{
+  "chat.useAgentSkills": true,
+  "chat.promptFiles": true,
+  "chat.promptFilesLocations": { ".github/prompts": true },
+  "github.copilot.chat.codeGeneration.useInstructionFiles": true,
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "files.exclude": { "**/target": true }
+}

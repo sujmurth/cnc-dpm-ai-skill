@@ -1,0 +1,26 @@
+{
+  "id": "custom_example_cli",
+  "parent": "ios_xr_pm",
+  "configuration": [
+    "software==IOS XR"
+  ],
+  "features": {
+    "ExampleCliKpi": [
+      {
+        "commands": [
+          {
+            "protocol": "XDEPAL",
+            "type": "KPI",
+            "packageId": "run_generic_cli_command",
+            "functionName": "procedure",
+            "collectorType": "CLI",
+            "params": {
+              "cli_command": "show processes cpu"
+            }
+          }
+        ],
+        "parser": "com.example.cnc.dpm.cli.ExampleCliParser"
+      }
+    ]
+  }
+}

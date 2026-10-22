@@ -1,0 +1,24 @@
+{
+  "id": "custom_cisco_custompolicy_ios_xr_8k_npuresources",
+  "parent": "ios_xr_8k_pm",
+  "configuration": [
+    "software==IOS XR",
+    "productSeries==Cisco 8000 Series Routers"
+  ],
+  "features": {
+    "IOSXR8kNPUResources": [
+      {
+        "commands": [
+          {
+            "protocol": "GNMI",
+            "type": "KPI",
+            "sensorPath": "Cisco-IOS-XR-platforms-ofa-oper/ofa/stats/nodes/node/Cisco-IOS-XR-8000-platforms-npu-resources-oper:hw-resources-datas/hw-resources-data",
+            "subscriptionMode": "SAMPLE"
+          }
+        ],
+        "parser": "com.cisco.cw.custom.cisco.npuresources.CiscoIOSXR8kNPUResourcesParser",
+        "requirements": {"capability": "gnmi"}
+      }
+    ]
+  }
+}

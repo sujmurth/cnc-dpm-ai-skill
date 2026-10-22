@@ -1,0 +1,14 @@
+---
+description: Build, validate and troubleshoot Cisco CNC DPM KPI packages (profile, policy, Java parser) for CLI, gNMI or SNMP
+globs:
+  - "packages/**"
+  - "templates/**"
+  - "examples/**"
+alwaysApply: false
+---
+
+Follow @.github/skills/cnc-dpm-builder/SKILL.md for every DPM task in this repository.
+
+- Scaffold: `python3 scripts/scaffold.py --type cli|gnmi|snmp --name <kebab-name> --kpi <PascalCaseKpi>`
+- Verify: `scripts/validate_package.py`, `mvn clean package`, `scripts/smoke-test.sh`, `scripts/code-check.sh`
+- Never commit `lib/`, `*.jar`, IP addresses, hostnames or credentials.

@@ -1,0 +1,23 @@
+{
+  "id": "custom_example_gnmi",
+  "parent": "ios_xr_pm",
+  "configuration": [
+    "software==IOS XR"
+  ],
+  "features": {
+    "ExampleGnmiKpi": [
+      {
+        "commands": [
+          {
+            "protocol": "GNMI",
+            "type": "KPI",
+            "sensorPath": "Cisco-IOS-XR-wdsysmon-fd-oper/system-monitoring/cpu-utilization",
+            "subscriptionMode": "SAMPLE"
+          }
+        ],
+        "parser": "com.example.cnc.dpm.gnmi.ExampleGnmiParser",
+        "requirements": {"capability": "gnmi"}
+      }
+    ]
+  }
+}

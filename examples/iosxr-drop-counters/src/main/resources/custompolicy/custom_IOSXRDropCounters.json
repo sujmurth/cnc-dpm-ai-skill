@@ -1,0 +1,64 @@
+{
+  "name": "IOSXRDropCounters",
+  "displayName": "IOS XR Drop Counters",
+  "tableColumns": [
+    {
+      "type": "string",
+      "name": "location",
+      "displayName": "Location",
+      "key": true,
+      "size": 64
+    },
+    {
+      "type": "long",
+      "name": "cef_drops",
+      "displayName": "CEF Drops",
+      "tca": true,
+      "unitType": "PACKETS",
+      "minValue": 0,
+      "graph": true,
+      "dashboard": {"summary": true, "topn": true}
+    },
+    {
+      "type": "long",
+      "name": "npu_trap_drops",
+      "displayName": "NPU Trap Drops",
+      "tca": true,
+      "unitType": "PACKETS",
+      "minValue": 0,
+      "graph": true,
+      "dashboard": {"summary": true, "topn": true}
+    },
+    {
+      "type": "long",
+      "name": "voq_drops",
+      "displayName": "VOQ Drops",
+      "tca": true,
+      "unitType": "PACKETS",
+      "minValue": 0,
+      "graph": true,
+      "dashboard": {"summary": true, "topn": true}
+    },
+    {
+      "type": "long",
+      "name": "lpts_drops",
+      "displayName": "LPTS Drops",
+      "tca": true,
+      "unitType": "PACKETS",
+      "minValue": 0,
+      "graph": true,
+      "dashboard": {"summary": true, "topn": true}
+    },
+    {
+      "type": "long",
+      "name": "total_drops",
+      "displayName": "Total Drops",
+      "tca": true,
+      "unitType": "PACKETS",
+      "minValue": 0,
+      "graph": true,
+      "dashboard": {"summary": true, "topn": true}
+    }
+  ],
+  "dataLevel": "DEVICE"
+}

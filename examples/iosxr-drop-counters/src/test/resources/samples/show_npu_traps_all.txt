@@ -1,0 +1,210 @@
+LAB-ROUTER
+
+
+Tue Oct 20 16:37:20.083 UTC
+
+
+Trap stats for 0/RP0/CPU0
+Traps marked (D*) are punted (post policing) to the local CPU internal VLAN 1586 for debugging
+They can be read using "show captured packets traps" CLI
+Traps marked (D) are dropped in the NPU
+TOL represent tolerance level for healthcheck monitoring
+ - TOL H/M/L represent High/Medium/Low tolerance
+Traps punted to internal VLAN 1538 are processed by the process "spp" on the "Punt Dest" CPU
+They can also be read using "show captured packets traps" CLI
+"Configured Rate" is the rate configured by user (or default setting) in pps at the LC level
+"Hardware Rate" is the actual rate in effect after hardware adjustments
+Trap names starting with TM_* indicate TM trap drop counters, not punt traps.
+Policer Level:
+	NPU: Trap meter is setup per NPU in packets per second
+	IFG: Trap meter is setup at every IFG in bits per second
+	The per IFG meter is converted from the user configured/default rate (pps)
+	based on the "Avg-Pkt Size" into bps.
+	Due to hardware adjustments, the "Configured Rate" and
+	"Hardware Rate" differ in values.
+
+
+NOTE:The displayed stats are NOT real-time and are updated every 30 SECONDS from the hardware.
+
+Trap Type                                     NPU  Trap  Punt       Punt  Punt  Punt Configured Hardware   Policer Avg-Pkt Packets              Packets
+                                              ID   ID    Dest       VoQ   VLAN  TC   Rate(pps)  Rate(pps)  Level   Size    Accepted             Dropped
+====================================================================================================================================================================
+ETHERNET_ACCEPTABLE_FORMAT                    0    0    RPLC_CPU    277   1538  5    67         143        IFG     64      0                    0                   
+ETHERNET_ACL_DROP(D)                          0    1    NPU_DROP    ---   ---   ---  ---------- ---------- ---     N/A     0                    0                   
+ETHERNET_ACL_FORCE_PUNT                       0    2    RPLC_CPU    277   1538  5    67         143        IFG     64      0                    0                   
+ARP                                           0    3    RPLC_CPU    279   1538  7    542        530        IFG     1520    8593                 0                   
+NOT_MY_MAC(D*)                                0    4    RPLC_CPU    272   1586  0    67         143        IFG     64      0                    2                   
+CISCO PROTOCOLS (CDP, VTP, DTP, PAGP, UDLD)   0    5    RPLC_CPU    278   1538  6    4000       3854       IFG     1520    0                    0                   
+DHCPV4_CLIENT                                 0    7    RPLC_CPU    273   1538  1    200        196        IFG     560     0                    0                   
+DHCPV4_SERVER                                 0    8    RPLC_CPU    273   1538  1    542        536        NPU     N/A     0                    0                   
+ETHERNET_DISABLED(D*)                         0    11   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+ETHERNET_DISTR_DOWN_MEP(D*)                   0    12   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+ETHERNET_DISTR_UP_MEP(D*)                     0    13   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+DOT1X_DROP(D*)                                0    14   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+DOT1X_LEARN                                   0    15   RPLC_CPU    279   1538  7    67         143        IFG     64      0                    0                   
+ETHERNET_DSPA_MC_TRIM(D*)                     0    16   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+ETHERNET_DSP_DISABLED(D*)                     0    17   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+ETHERNET_EGRESS_STP_BLOCK(D*)                 0    20   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+ETHERNET_INCOMPATIBLE_EVE_CMD(D*)             0    22   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+ETHERNET_INGRESS_STP_BLOCK(D*)                0    24   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+LLDP                                          0    27   RPLC_CPU    278   1538  6    4000       3854       IFG     1520    4348587              0                   
+PFC                                           0    28   NPU_HOST    272   0     0    500000     141858     IFG     1520    0                    0                   
+MSTP                                          0    29   RPLC_CPU    278   1538  6    4000       3854       IFG     1520    0                    0                   
+MACSEC_FIPS_POST                              0    30   RPLC_CPU    278   1538  6    4000       3854       IFG     1520    0                    0                   
+GDP                                           0    31   RPLC_CPU    277   1538  5    4000       3862       IFG     64      0                    0                   
+ONLINE_DIAG                                   0    32   RPLC_CPU    279   1538  7    8038660    7910156    IFG     64      156048974            0                   
+LLDP_SNOOP                                    0    33   RPLC_CPU    278   1538  6    4000       3862       NPU     N/A     0                    0                   
+ARP BCAST BVI                                 0    34   RPLC_CPU    279   1538  7    542        518        NPU     N/A     0                    0                   
+ETHERNET_L2_DLP_NOT_FOUND(D*)                 0    35   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+SLOW_PROTO (LACP/SYNCE/EOAM)                  0    36   RPLC_CPU    279   1538  7    4000       3854       IFG     1520    79165793             0                   
+ETHERNET_LEARN                                0    37   RPLC_CPU    277   1570  5    15000      14877      IFG     64      0                    0                   
+MACSEC                                        0    39   RPLC_CPU    277   1538  5    4000       3854       IFG     1520    0                    0                   
+ETHERNET_MACSEC_PROCESSING_ERR(D*)            0    40   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+ETHERNET_MC_SNOOP_LOOKUP_MISS(D*)             0    41   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+ETHERNET_NO_PWE_L3_DEST(D*)                   0    42   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+UNKNOWN_VLAN_OR_BUNDLE_MEMBER(D*)             0    43   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+ETHERNET_NO_SIP_MAPPING(D*)                   0    44   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+ETHERNET_NO_VNI_MAPPING(D*)                   0    46   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+ETHERNET_PADDING_RESIDUE_IN_SECOND_LINE(D*)   0    47   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+PTP_OVER_ETHERNET                             0    50   RPLC_CPU    278   1538  6    4000       3854       IFG     1520    1853996848           0                   
+CFM DOWN MEP                                  0    51   RPLC_CPU    278   1538  6    18000      17732      IFG     1520    0                    0                   
+ETHERNET_SA_ERROR(D*)                         0    53   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+ETHERNET_SAME_INTERFACE(D)                    0    54   NPU_DROP    ---   ---   ---  ---------- ---------- ---     N/A     0                    0                   
+ETHERNET_SA_MULTICAST(D*)                     0    55   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+ETHERNET_SMAC_MISS(D*)                        0    56   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+ETHERNET_SPLIT_HORIZON(D)                     0    57   NPU_DROP    ---   ---   ---  ---------- ---------- ---     N/A     0                    0                   
+ETHERNET_SVI_EGRESS_DHCP(D*)                  0    58   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+ETHERNET_SYSTEM_MYMAC(D*)                     0    59   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+CFM L2 AC                                     0    60   NPU_HOST    278   0     6    1400000    333059     IFG     1520    0                    0                   
+CFM UP MEP                                    0    61   RPLC_CPU    278   1538  6    18000      17732      IFG     1520    0                    0                   
+ETHERNET_UNKNOWN_BC(D*)                       0    62   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+UNKNOWN_L3_PROTOCOL(D*)                       0    63   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+ETHERNET_UNKNOWN_MC(D*)                       0    64   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+ETHERNET_UNKNOWN_UC(D*)                       0    65   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+ETHERNET_UNPROTECTED_DATA_PKT_ON_MACSEC_EN_PORT(D*) 0    66   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+ETHERNET_SPA_PORT_MEMBER_RX_DISABLED(D*)      0    67   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+ETHERNET_SMAC_DROP(D*)                        0    68   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+ETHERNET_SDA_SMR(D*)                          0    69   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+V4_CHECKSUM_ERROR(D*)                         0    70   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+V4_HEADER_ERROR_OR_TTL0(D*)                   0    71   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+IPV4_IIC_CHECK_FAIL(D*)                       0    72   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+V4_MCAST_DISABLED(D*)                         0    73   RPLC_CPU    277   1586  5    67         143        IFG     64      0                    4                   
+IPV4_NON_COMP_MC(D*)                          0    74   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+V4_OPTIONS_RX                                 0    75   RPLC_CPU    277   1538  5    1000       858        IFG     64      5                    0                   
+IPV4_TTL_IS_ONE_RX                            0    76   RPLC_CPU    277   1538  5    67         143        IFG     64      0                    0                   
+V4_UCAST_DISABLED(D*)                         0    77   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+GRE_NEXT_PROTO_UNKNOWN(D*)                    0    78   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+V4_OPTIONS_TX                                 0    79   RPLC_CPU    277   1538  5    1000       858        IFG     64      0                    0                   
+V6_HEADER_ERROR_OR_HOPCOUNT0(D*)              0    81   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+V6_HOP_BY_HOP                                 0    82   RPLC_CPU    277   1538  5    67         143        IFG     64      0                    0                   
+IPV6_HOP_LIMIT_IS_ONE_RX                      0    83   RPLC_CPU    277   1538  5    67         143        IFG     64      0                    0                   
+IPV6_ILLEGAL_DIP(D*)                          0    84   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+V6_MCAST_DISABLED(D*)                         0    85   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    9                   
+IPV6_NON_COMP_MC(D*)                          0    86   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+V6_UCAST_DISABLED(D*)                         0    87   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+IPV6_ZERO_PAYLOAD(D*)                         0    88   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+MPLS_EXTENSION_LABEL(D*)                      0    89   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+MPLS_DISABLED(D*)                             0    90   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+MPLS_TERM_FORWARDING_DISABLED(D*)             0    91   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+LABEL_LOOKUP_FAIL(D*)                         0    92   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    7551                
+MPLS_ILM_VRF_LABEL_MISS(D*)                   0    93   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+MPLS_TTL_EXPIRED                              0    94   RPLC_CPU    272   1538  0    67         143        IFG     64      0                    0                   
+MPLS_IPV4_OVER_IPV6_EXPLICIT_NULL(D*)         0    95   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+MLDP_INGRESS_PUNT                             0    96   RPLC_CPU    277   1538  5    2000       1931       NPU     N/A     0                    0                   
+MPLS_MPLS_TP_OVER_LSP(D*)                     0    97   RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+MPLS_OAM_ALERT_LABEL                          0    98   RPLC_CPU    277   1538  5    67         143        IFG     64      0                    0                   
+MPLS_PWE_PWACH                                0    99   RPLC_CPU    277   1538  5    67         143        IFG     64      0                    0                   
+MPLS_ROUTER_ALERT_LABEL                       0    100  RPLC_CPU    277   1538  5    500        481        IFG     1520    0                    0                   
+MPLS_TE_MIDPOINT_LDP_LABELS_MISS(D*)          0    101  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+MPLS_TTL_0(D*)                                0    102  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+UNEXPECTED_RESERVED_LABEL(D*)                 0    103  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+MPLS_UNKNOWN_PROTOCOL_AFTER_BOS(D*)           0    104  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+MPLS_VPN_TTL_ONE(D*)                          0    105  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+MPLS_PWHE_FWD_UNCONFIGURED_SLICE(D*)          0    106  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+L3_ACL_DROP(D)                                0    107  NPU_DROP    ---   ---   ---  ---------- ---------- ---     N/A     0                    0                   
+L3_ACL_FORCE_PUNT                             0    108  RPLC_CPU    277   1538  5    67         143        IFG     64      0                    0                   
+L3_ASBR_TABLE_MISS(D*)                        0    109  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+L3_BFD_MICRO_IP_DISABLED                      0    110  RPLC_CPU    278   1538  6    500000     141858     IFG     1520    0                    0                   
+INJECT_UP_L3_LOOKUP_FAIL                      0    111  RPLC_CPU    278   1538  6    5000       4818       IFG     1520    1422                 0                   
+L3_ROUTE_LOOKUP_FAILED                        0    112  RPLC_CPU    273   1538  1    67         71         IFG     64      221126671            14751720344316      
+L3_EGRESS_MONITOR(D*)                         0    113  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+L3_ENCAP_TABLE_MISS(D*)                       0    114  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+L3_GLEAN_ACI_PROXY(D*)                        0    115  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+GLEAN_ADJACENCY                               0    116  RPLC_CPU    277   1538  5    67         143        IFG     64      4926151              0                   
+L3_INT_HOP_LIMIT(D*)                          0    119  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+L3_INVALID_SPI(D*)                            0    120  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+L3_IP_MC_DROP(D*)                             0    121  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+L3_IP_MC_EGRESS_PUNT                          0    122  RPLC_CPU    277   1538  5    67         143        IFG     64      0                    0                   
+L3_IP_MC_G_PUNT_MEMBER                        0    123  RPLC_CPU    274   1538  2    1500       1430       NPU     N/A     0                    0                   
+L3_IP_MC_PUNT_DC_PASS(D*)                     0    124  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+L3_IP_MC_PUNT_RPF_FAIL                        0    125  RPLC_CPU    277   1538  5    1000       858        IFG     64      0                    0                   
+L3_IP_MC_S_G_PUNT_MEMBER                      0    126  RPLC_CPU    274   1538  2    1500       1430       NPU     N/A     0                    0                   
+L3_IP_MULTICAST_NOT_FOUND(D*)                 0    130  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    9                   
+L3_IP_MULTICAST_RPF                           0    131  RPLC_CPU    277   1538  5    67         143        IFG     64      0                    0                   
+L3_IP_UNICAST_RPF(D*)                         0    132  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+L3_ISIS_DRAIN(D)                              0    133  NPU_DROP    ---   ---   ---  ---------- ---------- ---     N/A     0                    0                   
+ISIS/L3                                       0    134  RPLC_CPU    279   1538  7    10000      9637       IFG     1520    12670570             0                   
+L3_L3_DLP_DISABLED(D*)                        0    135  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+L3_L3_SAME_TUNNEL_INTF(D*)                    0    136  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+L3_LOCAL_SUBNET_GLEAN_ADJ                     0    137  RPLC_CPU    277   1538  5    2000       1859       IFG     64      2                    0                   
+L3_LPM_DEFAULT_DROP(D*)                       0    138  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+L3_LPM_DROP(D*)                               0    139  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+L3_LPM_ERROR(D*)                              0    140  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+L3_MC_SAME_INTERFACE(D*)                      0    141  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+L3_NO_HBM_ACCESS_DIP(D*)                      0    142  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+L3_NO_HBM_ACCESS_OG(D*)                       0    143  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+L3_NO_HBM_ACCESS_SIP(D*)                      0    144  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+L3_NO_L3_DLP_MAPPING(D*)                      0    145  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+L3_NO_LP_OVER_LAG_MAPPING(D*)                 0    146  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+L3_NO_VNI_MAPPING(D*)                         0    147  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+L3_NO_VPN_LABEL_FOUND(D*)                     0    148  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+L3_NULL_ADJ(D*)                               0    149  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+L3_PACKET_FROM_TUNNEL(D*)                     0    150  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+L3_SPLIT_HORIZON(D*)                          0    151  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+TTL_OR_HOP_COUNT_1_RX                         0    152  RPLC_CPU    277   1538  5    67         143        IFG     64      69                   0                   
+TTL_OR_HOP_COUNT_1                            0    153  RPLC_CPU    277   1538  5    67         143        IFG     64      0                    0                   
+L3_TUNNEL_SIP_INVALID(D*)                     0    154  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+L3_TX_DROP(D*)                                0    155  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+L3_TX_FRR_DROP(D*)                            0    156  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+MTU_EXCEEDED                                  0    157  RPLC_CPU    277   1538  5    2000       1859       IFG     64      0                    0                   
+L3_USER_TRAP1(D*)                             0    158  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+L3_USER_TRAP2(D*)                             0    159  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+L3_RX_MRU_FAILURE(D*)                         0    161  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+L3_SDA_MIRROR(D*)                             0    162  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+L3_SDA_PUNT(D*)                               0    163  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+L3_LPTS_MIN_TTL(D*)                           0    164  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+OAMP_BFD_INCORRECT_VERSION(D*)                0    165  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+OAMP_BFD_MISMATCH_DISCR                       0    166  RPLC_CPU    278   1538  6    500000     494384     IFG     64      0                    0                   
+OAMP_CFM_SESSION_RECEIVED(D)                  0    167  NPU_DROP    ---   ---   ---  ---------- ---------- ---     N/A     0                    0                   
+OAMP_ETH_BAD_MD_NAME_FORMAT                   0    168  RPLC_CPU    276   1538  4    67         143        IFG     64      0                    0                   
+OAMP_ETH_CCM_TLV_NO_MATCH                     0    169  RPLC_CPU    276   1538  4    8000       7724       IFG     64      0                    0                   
+CFM MEG ID NO MATCH                           0    170  RPLC_CPU    276   1538  4    67         143        IFG     64      0                    0                   
+OAMP_ETH_MEP_MAPPING_FAILED                   0    171  RPLC_CPU    276   1538  4    67         143        IFG     64      0                    0                   
+OAMP_ETH_MULTICAST_DA_NO_MATCH                0    172  RPLC_CPU    276   1538  4    67         143        IFG     64      0                    0                   
+CFM NON HW-OFFLOAD                            0    173  RPLC_CPU    278   1538  6    8000       7724       IFG     64      0                    0                   
+OAMP_ETH_PUNTED_PACKET_REQUEST                0    174  RPLC_CPU    277   1538  5    8000       7709       IFG     1520    0                    0                   
+OAMP_ETH_REMOTE_FLAG_CHANGE                   0    175  RPLC_CPU    277   1538  5    8000       7709       IFG     1520    0                    0                   
+OAMP_ETH_REMOTE_SA_NO_MATCH                   0    176  RPLC_CPU    278   1538  6    8000       7724       IFG     64      0                    0                   
+OAMP_ETH_UNICAST_DA_NO_MATCH(D*)              0    177  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+OAMP_ETH_WRONG_MEG_ID_FORMAT                  0    178  RPLC_CPU    276   1538  4    67         143        IFG     64      0                    0                   
+OAMP_INCORRECT_ADDRESS(D*)                    0    179  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+OAMP_INVALID_PROTOCOL(D*)                     0    180  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+OAMP_PFC_DROP_INVALID_RX(D*)                  0    181  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+OAMP_PFC_LOOKUP_FAILED(D*)                    0    182  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+OAMP_SESSION_LOOKUP_FAILED(D*)                0    183  RPLC_CPU    272   1538  0    500000     494384     IFG     64      0                    0                   
+OAMP_SESSION_RECEIVED(D)                      0    184  NPU_DROP    ---   ---   ---  ---------- ---------- ---     N/A     0                    0                   
+OAMP_STATE_FLAG_CHANGE                        0    185  RPLC_CPU    278   1538  6    500000     141858     IFG     1520    2                    0                   
+OAMP_TRANSPORT_NOT_SUPPORTED(D*)              0    186  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+OAMP_INCORRECT_TTL(D*)                        0    187  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+OAMP_ICMP_INCORRECT_SESSION_TYPE_OR_SSP(D*)   0    188  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+OAMP_ICMP_ECHO_RESPONSE(D*)                   0    189  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+APP_RESOLUTION_EM_MISS_OR_INVALID_DEST(D*)    0    193  RPLC_CPU    272   1586  0    67         143        IFG     64      0                    0                   
+L2MC_IGMP_PUNT                                0    205  RPLC_CPU    279   1538  7    2000       1927       IFG     1520    0                    0                   
+L2MC_MLD_PUNT                                 0    206  RPLC_CPU    279   1538  7    2500       2409       IFG     1520    0                    0                   
+L2MC_MIRROR_TRAP                              0    207  RPLC_CPU    279   1538  7    2000       1931       NPU     N/A     0                    0                   
+L2_DHCP_SERVER_SNOOP                          0    208  RPLC_CPU    273   1538  1    542        530        IFG     1520    0                    0                   
+L2_DHCP_CLIENT_SNOOP                          0    209  RPLC_CPU    273   1538  1    200        192        IFG     1520    0                    0                   
+MCAST_CONTROL_PACKET_L2_EVI_DROP(D*)          0    210  RPLC_CPU    279   1586  7    67         66         IFG     1520    0                    0                   
+L2_SDACP_DISCOVERY                            0    211  UNKNOWN     272   0     0    0          0          IFG     N/A     0                    0                   
+TM_EXACT_METER_DROP                           0    256  RPLC_CPU    272   1538  0    542        536        NPU     N/A     6805762734           7430530311275       
+TM_STATISTICAL_METER_DROP                     0    257  RPLC_CPU    272   1538  0    542        536        NPU     N/A     0                    0                   

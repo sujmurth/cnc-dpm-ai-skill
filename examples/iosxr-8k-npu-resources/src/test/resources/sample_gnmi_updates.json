@@ -1,0 +1,61 @@
+[
+  {
+    "keys": {"node-node-name": "0/RP0/CPU0", "hw-resources-data-resource": "central-em"},
+    "data": {
+      "ofa": {"stats": {"nodes": {"node": {
+        "Cisco-IOS-XR-8000-platforms-npu-resources-oper:hw-resources-datas": {
+          "hw-resources-data": {
+            "resource-id": 11, "num-npus": 1, "cmd-invalid": "false", "asic-type": 4, "asic-name": "Q200",
+            "npu-hwr": {
+              "npu-id": 0, "red-oor-threshold-percent": 95, "yellow-oor-threshold-percent": 80, "num-bank": 2,
+              "bank": [
+                {
+                  "is-bank-valid": "true", "bank-id": 0, "bank-name": "central-em",
+                  "counter": {"is-counter-valid": "true", "is-max-valid": "true", "max-entries": 1048576, "inuse-entries": 262144},
+                  "oor-state": {"is-oor-valid": "true", "red-oor-threshold": 95, "yellow-oor-threshold": 80,
+                                "oor-change-count": 0, "oor-state": "Green"}
+                },
+                {"is-bank-valid": "false", "bank-id": 1, "bank-name": "unused"}
+              ]
+            }
+          }
+        }
+      }}}}
+    }
+  },
+  {
+    "keys": {"node-node-name": "0/1/CPU0", "hw-resources-data-resource": "lpm-tcam"},
+    "data": {
+      "resource-id": 22, "num-npus": 2, "cmd-invalid": "false", "asic-name": "Q200",
+      "npu-hwr": [
+        {"npu-id": 0, "bank": [{
+          "is-bank-valid": "true", "bank-id": 0, "bank-name": "lpm-tcam",
+          "counter": {"is-counter-valid": "true", "is-max-valid": "true", "max-entries": 1000, "inuse-entries": 850},
+          "oor-state": {"is-oor-valid": "true", "red-oor-threshold": 95, "yellow-oor-threshold": 80,
+                        "oor-change-count": 3, "oor-state": "Yellow"}
+        }]},
+        {"npu-id": 1, "bank": {
+          "is-bank-valid": "true", "bank-id": 0, "bank-name": "lpm-tcam",
+          "counter": {"is-counter-valid": "true", "is-max-valid": "true", "max-entries": 1000, "inuse-entries": 970},
+          "oor-state": {"is-oor-valid": "true", "red-oor-threshold": 95, "yellow-oor-threshold": 80,
+                        "oor-change-count": 5, "oor-state": "Red"}
+        }}
+      ]
+    }
+  },
+  {
+    "keys": {"node-node-name": "0/1/CPU0", "hw-resources-data-resource": "stage1-lb-group"},
+    "data": {
+      "cmd-invalid": "false", "asic-name": "Q200",
+      "npu-hwr": {"npu-id": 0, "bank": [{
+        "is-bank-valid": "true", "bank-id": 0, "bank-name": "stage1-lb-group",
+        "counter": {"is-counter-valid": "true", "is-max-valid": "true", "max-entries": 0, "inuse-entries": 0},
+        "oor-state": {"is-oor-valid": "true", "oor-change-count": 0, "oor-state": "Green"}
+      }]}
+    }
+  },
+  {
+    "keys": {"node-node-name": "0/1/CPU0", "hw-resources-data-resource": "egress-l3-dlp"},
+    "data": {"cmd-invalid": "true"}
+  }
+]

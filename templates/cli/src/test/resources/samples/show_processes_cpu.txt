@@ -1,0 +1,10 @@
+LAB-ROUTER
+
+
+Wed Oct 21 10:00:00.000 UTC
+
+CPU utilization for one minute: 4%; five minutes: 3%; fifteen minutes: 2%
+
+PID    1Min    5Min    15Min Process
+1        0%      0%       0% init
+1544     0%      0%       0% bash

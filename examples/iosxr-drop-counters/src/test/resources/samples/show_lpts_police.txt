@@ -1,0 +1,74 @@
+LAB-ROUTER
+
+
+Tue Oct 20 16:37:22.741 UTC
+
+Policer Level:
+	NPU: LPTS policer is setup per NPU in packets per second
+	Slice: LPTS policer is setup at every slice in packets per second
+
+-------------------------------------------------------------
+                Node 0/RP0/CPU0:
+-------------------------------------------------------------
+FlowType               Policer Type    Policer Level   Cur. Rate Burst     Accepted     Dropped      npu      
+---------------------- ------- ------- ------------    --------- --------- ------------ ------------ ---------
+Fragment               2       Static  NPU             518       1024      0            0            0        
+OSPF-mc-known          3       Static  NPU             1573      1024      0            0            0        
+OSPF-mc-default        4       Static  NPU             1037      1024      0            0            0        
+OSPF-uc-known          5       Static  NPU             518       1024      0            0            0        
+OSPF-uc-default        6       Static  NPU             518       1024      0            0            0        
+BFD-default            10      Static  NPU             8010      2048      0            0            0        
+BFD-MP-known           11      Static  NPU             8010      2048      0            0            0        
+BGP-known              16      Static  NPU             16593     12288     1990634      0            0        
+BGP-cfg-peer           17      Static  NPU             1573      1024      21           0            0        
+BGP-default            18      Static  NPU             1037      1024      1683820      0            0        
+PIM-mcast-default      19      Static  NPU             1931      2048      0            0            0        
+PIM-mcast-known        20      Static  NPU             1931      2048      0            0            0        
+PIM-ucast              21      Static  NPU             1430      1024      0            0            0        
+IGMP                   22      Static  NPU             2861      2048      0            0            0        
+ICMP-local             23      Static  NPU             518       1024      0            0            0        
+ICMP-control           25      Static  NPU             2074      2048      927600       0            0        
+ICMP-default           26      Static  NPU             518       1024      17           0            0        
+LDP-TCP-known          28      Static  NPU             2074      2048      2989403      0            0        
+LDP-TCP-cfg-peer       29      Static  NPU             1037      1024      33           0            0        
+LDP-TCP-default        30      Static  NPU             518       1024      0            0            0        
+LDP-UDP                31      Static  NPU             518       1024      18311111     0            0        
+All-routers            32      Static  NPU             929       1024      0            0            0        
+RSVP-default           38      Static  NPU             518       1024      0            0            0        
+RSVP-known             39      Static  NPU             1573      1024      163491       0            0        
+IPSEC-known            41      Static  NPU             2574      2048      0            0            0        
+MSDP-known             44      Static  NPU             1108      1024      0            0            0        
+MSDP-cfg-peer          45      Static  NPU             929       1024      0            0            0        
+MSDP-default           46      Static  NPU             518       1024      0            0            0        
+SNMP                   47      Static  NPU             518       1024      0            0            0        
+SSH-known              48      Static  NPU             518       1024      112          0            0        
+SSH-default            49      Static  NPU             518       1024      0            0            0        
+HTTP-known             50      Static  NPU             518       1024      0            0            0        
+SHTTP-known            52      Static  NPU             518       1024      0            0            0        
+TELNET-known           54      Static  NPU             518       1024      0            0            0        
+TELNET-default         55      Static  NPU             518       1024      0            0            0        
+UDP-known              60      Static  NPU             24032     12288     0            0            0        
+UDP-listen             61      Static  NPU             3719      2048      0            0            0        
+UDP-default            63      Static  NPU             518       1024      0            0            0        
+TCP-known              64      Static  NPU             24032     12288     0            0            0        
+TCP-listen             65      Static  NPU             24032     12288     0            0            0        
+TCP-default            67      Static  NPU             518       1024      154          0            0        
+Raw-default            71      Static  NPU             518       1024      0            0            0        
+ip-sla                 72      Static  NPU             9155      2048      0            0            0        
+PCEP                   76      Static  NPU             518       1024      5454583      0            0        
+GRE                    77      Static  NPU             518       1024      0            0            0        
+VRRP                   78      Static  NPU             1931      2048      0            0            0        
+HSRP                   79      Static  NPU             1931      2048      0            0            0        
+MPLS-oam               80      Static  NPU             518       1024      75           0            0        
+DNS                    83      Static  NPU             518       1024      0            0            0        
+RADIUS                 84      Static  NPU             6294      2048      0            0            0        
+NTP-default            86      Static  NPU             518       1024      0            0            0        
+NTP-known              87      Static  NPU             518       1024      0            0            0        
+DHCPv4                 93      Static  NPU             3719      2048      0            0            0        
+DHCPv6                 94      Static  NPU             3719      2048      0            0            0        
+TPA                    96      Static  NPU             16593     12288     15           0            0        
+PM-TWAMP               99      Static  NPU             4577      2048      5673625622   0            0        
+TPA-APPMGR-HIGH        103     Static  NPU             1931      2048      0            0            0        
+TPA-APPMGR-MED         104     Static  NPU             1931      2048      0            0            0        
+TPA-APPMGR-LOW         105     Static  NPU             1931      2048      0            0            0        
+

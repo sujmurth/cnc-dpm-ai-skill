@@ -1,0 +1,57 @@
+{
+  "id": "custom_cisco_custompolicy_ios_xr_8k_dropcounters",
+  "parent": "custom_cisco_custompolicy_ios_xr_8k_pm",
+  "configuration": [
+    "software==IOS XR",
+    "productSeries==Cisco 8000 Series Routers"
+  ],
+  "features": {
+    "IOSXRDropCounters": [
+      {
+        "commands": [
+          {
+            "protocol": "XDEPAL",
+            "type": "KPI",
+            "packageId": "run_generic_cli_command",
+            "functionName": "procedure",
+            "collectorType": "CLI",
+            "params": {
+              "cli_command": "show cef drops"
+            }
+          },
+          {
+            "protocol": "XDEPAL",
+            "type": "KPI",
+            "packageId": "run_generic_cli_command",
+            "functionName": "procedure",
+            "collectorType": "CLI",
+            "params": {
+              "cli_command": "show controllers npu stats traps-all instance all location all"
+            }
+          },
+          {
+            "protocol": "XDEPAL",
+            "type": "KPI",
+            "packageId": "run_generic_cli_command",
+            "functionName": "procedure",
+            "collectorType": "CLI",
+            "params": {
+              "cli_command": "show drops voq location all"
+            }
+          },
+          {
+            "protocol": "XDEPAL",
+            "type": "KPI",
+            "packageId": "run_generic_cli_command",
+            "functionName": "procedure",
+            "collectorType": "CLI",
+            "params": {
+              "cli_command": "show lpts pifib hardware police location all"
+            }
+          }
+        ],
+        "parser": "com.cisco.cw.custom.cisco.dropcounters.CiscoIOSXRDropCountersParser"
+      }
+    ]
+  }
+}

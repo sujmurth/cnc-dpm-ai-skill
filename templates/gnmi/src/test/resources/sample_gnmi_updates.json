@@ -1,0 +1,21 @@
+[
+  {
+    "keys": {"cpu-utilization-node-name": "0/RP0/CPU0"},
+    "data": {
+      "total-cpu-one-minute": 4,
+      "total-cpu-five-minute": 3,
+      "total-cpu-fifteen-minute": 2
+    }
+  },
+  {
+    "keys": {"cpu-utilization-node-name": "0/0/CPU0"},
+    "data": {
+      "system-monitoring": {"cpu-utilization": {
+        "node-name": "0/0/CPU0",
+        "total-cpu-one-minute": 11,
+        "total-cpu-five-minute": 9,
+        "total-cpu-fifteen-minute": 7
+      }}
+    }
+  }
+]

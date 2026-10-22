@@ -1,0 +1,33 @@
+<assembly xmlns="http://maven.apache.org/ASSEMBLY/2.1.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/ASSEMBLY/2.1.0 http://maven.apache.org/xsd/assembly-2.1.0.xsd">
+    <id>distribution</id>
+    <formats><format>zip</format></formats>
+    <includeBaseDirectory>false</includeBaseDirectory>
+    <files>
+        <file>
+            <source>${project.basedir}/../iosxr-drop-counters/target/pm_iosxr-dropcounters-1.0.0.jar</source>
+            <outputDirectory>bin/jars</outputDirectory>
+        </file>
+        <file>
+            <source>${project.basedir}/../iosxr-8k-npu-resources/target/pm_iosxr-8k-npuresources-1.0.0.jar</source>
+            <outputDirectory>bin/jars</outputDirectory>
+        </file>
+        <file>
+            <source>${project.basedir}/../iosxr-drop-counters/src/main/resources/custompolicy/custom_IOSXRDropCounters.json</source>
+            <outputDirectory>custompolicy</outputDirectory>
+        </file>
+        <file>
+            <source>${project.basedir}/../iosxr-8k-npu-resources/src/main/resources/custompolicy/custom_IOSXR8kNPUResources.json</source>
+            <outputDirectory>custompolicy</outputDirectory>
+        </file>
+        <file>
+            <source>${project.basedir}/../iosxr-drop-counters/src/main/resources/customprofile/cisco/custom_cisco_custompolicy_ios_xr_8k_dropcounters.json</source>
+            <outputDirectory>customprofile</outputDirectory>
+        </file>
+        <file>
+            <source>${project.basedir}/../iosxr-8k-npu-resources/src/main/resources/customprofile/cisco/custom_cisco_custompolicy_ios_xr_8k_npuresources.json</source>
+            <outputDirectory>customprofile</outputDirectory>
+        </file>
+    </files>
+</assembly>

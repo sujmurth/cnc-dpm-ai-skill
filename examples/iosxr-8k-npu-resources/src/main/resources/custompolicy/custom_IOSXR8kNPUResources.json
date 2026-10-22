@@ -1,0 +1,130 @@
+{
+  "name": "IOSXR8kNPUResources",
+  "displayName": "IOS XR 8000 NPU HW Resources",
+  "tableColumns": [
+    {
+      "type": "string",
+      "name": "location",
+      "displayName": "Location",
+      "key": true,
+      "size": 64
+    },
+    {
+      "type": "string",
+      "name": "resource_type",
+      "displayName": "Resource",
+      "key": true,
+      "size": 64,
+      "legend": true
+    },
+    {
+      "type": "int",
+      "name": "npu_id",
+      "displayName": "NPU ID",
+      "key": true
+    },
+    {
+      "type": "int",
+      "name": "bank_id",
+      "displayName": "Bank ID",
+      "key": true
+    },
+    {
+      "type": "string",
+      "name": "asic_name",
+      "displayName": "ASIC",
+      "size": 64,
+      "hidden": true,
+      "graph": false
+    },
+    {
+      "type": "string",
+      "name": "bank_name",
+      "displayName": "Bank",
+      "size": 128,
+      "hidden": true,
+      "graph": false
+    },
+    {
+      "type": "double",
+      "name": "utilization_pct",
+      "displayName": "Utilization (%)",
+      "tca": true,
+      "unitType": "NUMBER",
+      "ui": {
+        "group": "NPU Utilization"
+      },
+      "dashboard": {
+        "summary": true,
+        "topn": true
+      }
+    },
+    {
+      "type": "long",
+      "name": "inuse_entries",
+      "displayName": "In-use Entries",
+      "tca": true,
+      "unitType": "NUMBER",
+      "ui": {
+        "group": "NPU In-use Entries"
+      },
+      "dashboard": {
+        "topn": true
+      }
+    },
+    {
+      "type": "long",
+      "name": "max_entries",
+      "displayName": "Max Entries",
+      "unitType": "NUMBER",
+      "graph": false
+    },
+    {
+      "type": "int",
+      "name": "oor_state",
+      "displayName": "OOR State (0=Green 1=Yellow 2=Red)",
+      "tca": true,
+      "unitType": "NUMBER",
+      "ui": {
+        "group": "NPU OOR State"
+      },
+      "dashboard": {
+        "summary": true,
+        "topn": true
+      }
+    },
+    {
+      "type": "string",
+      "name": "oor_state_name",
+      "displayName": "OOR State Name",
+      "size": 16,
+      "hidden": true,
+      "graph": false
+    },
+    {
+      "type": "long",
+      "name": "oor_change_count",
+      "displayName": "OOR Change Count",
+      "tca": true,
+      "unitType": "NUMBER",
+      "ui": {
+        "group": "NPU OOR Changes"
+      }
+    },
+    {
+      "type": "int",
+      "name": "yellow_oor_threshold",
+      "displayName": "Yellow OOR Threshold",
+      "hidden": true,
+      "graph": false
+    },
+    {
+      "type": "int",
+      "name": "red_oor_threshold",
+      "displayName": "Red OOR Threshold",
+      "hidden": true,
+      "graph": false
+    }
+  ],
+  "dataLevel": "DEVICE"
+}

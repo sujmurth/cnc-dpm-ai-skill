@@ -1,0 +1,15 @@
+# Cisco proprietary libraries: copy them from your own CNC (scripts/fetch-cnc-libs.sh). Never commit them.
+lib/*
+!lib/README.md
+*.jar
+target/
+.DS_Store
+packages/*
+!packages/.gitkeep
+!packages/README.md
+*.tar.gz
+*.zip
+.idea/
+*.iml
+__pycache__/
+code-checker.log

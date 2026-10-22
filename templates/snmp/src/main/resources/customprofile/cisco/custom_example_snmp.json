@@ -1,0 +1,27 @@
+{
+  "id": "custom_example_snmp",
+  "parent": "ios_xr_pm",
+  "configuration": [
+    "software==IOS XR"
+  ],
+  "features": {
+    "ExampleSnmpKpi": [
+      {
+        "commands": [
+          {
+            "protocol": "SNMPYANG",
+            "type": "KPI",
+            "sensorPath": "CISCO-PROCESS-MIB:CISCO-PROCESS-MIB/cpmCPUTotalTable/cpmCPUTotalEntry",
+            "columnFilter": [
+              "cpmCPUTotalPhysicalIndex",
+              "cpmCPUTotal1minRev",
+              "cpmCPUTotal5minRev",
+              "cpmCPUTotal15minRev"
+            ]
+          }
+        ],
+        "parser": "com.example.cnc.dpm.snmp.ExampleSnmpParser"
+      }
+    ]
+  }
+}

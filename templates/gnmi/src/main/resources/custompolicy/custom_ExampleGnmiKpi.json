@@ -1,0 +1,43 @@
+{
+  "name": "ExampleGnmiKpi",
+  "displayName": "Example gNMI KPI",
+  "tableColumns": [
+    {
+      "type": "string",
+      "name": "location",
+      "displayName": "Location",
+      "key": true,
+      "size": 64,
+      "legend": true
+    },
+    {
+      "type": "double",
+      "name": "cpu_1min",
+      "displayName": "CPU 1 min (%)",
+      "tca": true,
+      "unitType": "NUMBER",
+      "minValue": 0,
+      "graph": true,
+      "dashboard": {"summary": true, "topn": true}
+    },
+    {
+      "type": "double",
+      "name": "cpu_5min",
+      "displayName": "CPU 5 min (%)",
+      "tca": true,
+      "unitType": "NUMBER",
+      "minValue": 0,
+      "graph": true
+    },
+    {
+      "type": "double",
+      "name": "cpu_15min",
+      "displayName": "CPU 15 min (%)",
+      "tca": true,
+      "unitType": "NUMBER",
+      "minValue": 0,
+      "graph": true
+    }
+  ],
+  "dataLevel": "DEVICE"
+}
