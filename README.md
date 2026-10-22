@@ -1,6 +1,6 @@
 # CNC DPM AI Skill
 
-Build **custom Device Performance Management (DPM) KPI packages** for Cisco Crosswork Network Controller (CNC) 7.x
+Build **custom Device Performance Measurement (DPM) KPI packages** for Cisco Crosswork Network Controller (CNC) 7.x
 by describing what you want to an AI coding assistant in **VS Code (GitHub Copilot)**, **Cursor**, or **Claude Code**.
 
 > "Create a DPM package that collects `show controllers npu resources all location all` from Cisco 8000
