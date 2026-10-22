@@ -1,0 +1,17 @@
+{
+  "version": "2.0.0",
+  "inputs": [
+    { "id": "pkg", "type": "promptString", "description": "Package folder", "default": "packages/" },
+    { "id": "type", "type": "pickString", "description": "Collector type", "options": ["cli", "gnmi", "snmp"], "default": "cli" },
+    { "id": "name", "type": "promptString", "description": "Package name (kebab-case)", "default": "iosxr-my-kpi" },
+    { "id": "kpi", "type": "promptString", "description": "KPI name (PascalCase)", "default": "IOSXRMyKpi" }
+  ],
+  "tasks": [
+    { "label": "DPM: new package (scaffold)", "type": "shell",
+      "command": "python3 scripts/scaffold.py --type ${input:type} --name ${input:name} --kpi ${input:kpi}", "problemMatcher": [] },
+    { "label": "DPM: 1 validate", "type": "shell", "command": "python3 scripts/validate_package.py ${input:pkg}", "problemMatcher": [] },
+    { "label": "DPM: 2 build", "type": "shell", "command": "mvn -q -f ${input:pkg}/pom.xml clean package", "problemMatcher": [] },
+    { "label": "DPM: preflight (all checks before upload)", "type": "shell", "command": "scripts/preflight.sh ${input:pkg}",
+      "group": { "kind": "test", "isDefault": true }, "problemMatcher": [] }
+  ]
+}

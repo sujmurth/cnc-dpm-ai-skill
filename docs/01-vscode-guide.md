@@ -1,5 +1,8 @@
 # Using the skill in VS Code
 
+> For a shorter, numbered walkthrough with a check at each step, see the
+> [step-by-step guide](00-step-by-step-guide.md).
+
 This guide takes you from a fresh laptop to a CNC DPM package built by GitHub Copilot in VS Code. Cursor and
 Claude Code are covered at the end.
 

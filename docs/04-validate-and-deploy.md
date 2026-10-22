@@ -2,6 +2,10 @@
 
 ## 1. Local checks (no CNC needed beyond `lib/`)
 
+Run all of them with `scripts/preflight.sh packages/<name>` (see the
+[step-by-step guide, Part C](00-step-by-step-guide.md#part-c-tests-that-must-pass-before-upload)).
+Individually:
+
 ```bash
 P=packages/<name>
 python3 scripts/validate_package.py $P                               # structure, names, dashboard pitfalls, secrets

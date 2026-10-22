@@ -38,7 +38,8 @@ checker, and gives a readable dashboard.
    - Policy `src/main/resources/custompolicy/custom_<Kpi>.json`: columns and dashboard.
    - Parser `src/main/java/.../<Kpi>Parser.java`.
    - Sample and `ParserSmokeTest.java`: assert on real values from the sample.
-5. **Verify**, in this order, fixing as you go:
+5. **Verify** with `scripts/preflight.sh packages/<name>` until it prints `PREFLIGHT PASSED`. It runs these
+   steps in order (run them individually when debugging):
    ```bash
    python3 scripts/validate_package.py packages/<name>
    mvn -q -f packages/<name>/pom.xml clean package

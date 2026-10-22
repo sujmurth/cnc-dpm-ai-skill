@@ -47,18 +47,21 @@ cd cnc-dpm-ai-skill
 # 1. lib/ already holds the CNC 7.2 libraries. For another CNC release, refresh them:
 #    scripts/fetch-cnc-libs.sh <cnc-host> cw-admin
 
-# 2. Prove the tool chain works
-mvn -q -f templates/cli/pom.xml clean package
-scripts/smoke-test.sh templates/cli com.example.cnc.dpm.cli.ParserSmokeTest
+# 2. Prove the tool chain works (validate, build, smoke test, archive check, CNC code checker)
+scripts/preflight.sh templates/cli
 
 # 3. Open the folder in VS Code, switch Copilot Chat to Agent mode, and type
 #    /new-dpm-kpi
 ```
 
-Then upload `packages/<name>/target/pm_<name>-1.0.0.tar.gz` to CNC. See
+Before uploading, `scripts/preflight.sh packages/<name>` must end with `PREFLIGHT PASSED`. Then upload
+`packages/<name>/target/pm_<name>-1.0.0.tar.gz` to CNC. See
 [docs/04-validate-and-deploy.md](docs/04-validate-and-deploy.md).
 
 ## Documentation
+
+**New here? Start with the [step-by-step guide](docs/00-step-by-step-guide.md)**: VS Code setup, building a
+package, and the tests that must pass before upload.
 
 1. [Using the skill in VS Code](docs/01-vscode-guide.md) (also Cursor and Claude Code)
 2. [Package anatomy](docs/02-package-anatomy.md): profile, policy, parser, archive layout
