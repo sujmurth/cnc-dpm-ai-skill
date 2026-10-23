@@ -235,8 +235,9 @@ Tick these too before you upload:
 - [ ] One value in the smoke test output matches what the router CLI shows.
 - [ ] Series per device (key values x graphed columns) is in the tens, not hundreds.
 - [ ] `pom.xml` `<version>` is higher than any version already uploaded.
-- [ ] If other custom packages are already on CNC, they are **in the same bundle** (an upload replaces them;
-      see [examples/iosxr-8k-platform](../examples/iosxr-8k-platform)). Run preflight on the bundle too.
+- [ ] Other custom packages on CNC with the **same file-name prefix** (for example `pm_iosxr-`) are **in the same
+      bundle**. CNC loads only the highest version per prefix; see
+      [examples/iosxr-8k-platform](../examples/iosxr-8k-platform). Run preflight on the bundle too.
 - [ ] Package `README.md` states the data source, columns and how it was tested.
 
 ---
@@ -253,13 +254,18 @@ Tick these too before you upload:
    sudo kubectl get pods | grep cw-performance-service      # wait for 1/1 Running
    ```
 
+   *Check:* from your laptop, run `scripts/cnc-logs.sh <cnc-host> cw-admin <KPI-name>`. Your zip appears under
+   `Latest version`, followed by `jar is safe without warnings`, and `dps/status` shows `"matchProfiles":true`.
+   Every log is explained in [07-cnc-upload-and-logs.md](07-cnc-upload-and-logs.md).
+
 3. **Create a policy.** **Performance > Policies** > create > choose your KPI (its policy `displayName`) > set a
    5-minute interval > attach one or two lab devices.
 4. **Verify data.** After 2-3 intervals, open the device > **History** > your KPI.
    *Check:* one line per key value, and one value matches the router CLI at the same time.
 5. **Roll out.** Add thresholds on `tca` columns, then attach more devices.
 
-If no data appears, use the troubleshooting table in
+If no data appears, follow the symptom-to-log table in
+[07-cnc-upload-and-logs.md](07-cnc-upload-and-logs.md#5-symptom-to-log), the troubleshooting table in
 [SKILL.md](../.github/skills/cnc-dpm-builder/SKILL.md#troubleshooting-checklist) or ask Copilot
 `/debug-dpm-dashboard packages/<name> - <what you see>`.
 

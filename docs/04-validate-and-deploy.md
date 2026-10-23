@@ -22,15 +22,18 @@ Expected code checker result: `jar is safe without warnings`.
 1. In the CNC UI, open **Administration > Data Collector(s) Global Settings > Custom packages**. The menu name
    varies slightly between releases.
 2. Upload `pm_<name>-1.0.0.tar.gz` as an **Aggregate southbound package**.
-   > A new aggregate upload **replaces** the custom package content loaded before it. If other custom KPIs are
-   > already in use, bundle everything into one archive (see [examples/iosxr-8k-platform](../examples/iosxr-8k-platform))
-   > and upload the bundle.
+   > CNC loads only the **highest version per file-name prefix** (`pm_iosxr-...`, `pm_sonic-...`). Packages that
+   > share a prefix replace each other, so bundle them into one archive (see
+   > [examples/iosxr-8k-platform](../examples/iosxr-8k-platform)). Details:
+   > [07-cnc-upload-and-logs.md](07-cnc-upload-and-logs.md#1-how-cnc-loads-a-custom-package).
 3. Restart the performance service so it loads the new parser and profile. From the CNC node, as a user with
    kubectl rights:
    ```bash
    sudo kubectl rollout restart deployment/cw-performance-service
    ```
    Wait until the pod is `Running` again.
+4. Confirm that the package loaded: `scripts/cnc-logs.sh <cnc-host> cw-admin <KPI-name>`. For each log to check,
+   see [07-cnc-upload-and-logs.md](07-cnc-upload-and-logs.md).
 
 ## 3. Create a policy and attach devices
 
@@ -43,7 +46,8 @@ Expected code checker result: `jar is safe without warnings`.
 
 - After two or three intervals, open the device's **Performance > History** for the KPI. You should see one
   line per key value.
-- If nothing appears, work through the troubleshooting table in
+- If nothing appears, follow the logs in [07-cnc-upload-and-logs.md](07-cnc-upload-and-logs.md#5-symptom-to-log)
+  and the troubleshooting table in
   [SKILL.md](../.github/skills/cnc-dpm-builder/SKILL.md#troubleshooting-checklist).
 - Compare one value with the device CLI at the same time.
 

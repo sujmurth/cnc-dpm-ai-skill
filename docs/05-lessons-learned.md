@@ -53,11 +53,13 @@ Always save at least one real response per platform and release in `src/test/res
 
 ## Deployment
 
-### 7. One aggregate upload replaces the previous custom content
+### 7. Packages with the same file-name prefix replace each other
 
-Uploading a new aggregate package replaced the custom package content loaded before it. To run several KPIs,
+CNC groups uploaded zips by the name before the first `-` (`pm_iosxr`, `pm_sonic`) and loads only the highest
+version in each group (`/opt/robot/bin/prepare_device_packages.sh`). Uploading `pm_iosxr-8k-npuresources`
+stopped `pm_iosxr-dropcounters`, but `pm_sonic-snmp` kept working. To run several KPIs with the same prefix,
 **bundle them into one archive** ([iosxr-8k-platform](../examples/iosxr-8k-platform)) and re-upload the bundle
-when any part changes. Include in the bundle any other custom packages you need to keep.
+with a higher version when any part changes. See [07-cnc-upload-and-logs.md](07-cnc-upload-and-logs.md).
 
 ### 8. Restart and verify
 

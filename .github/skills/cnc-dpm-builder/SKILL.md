@@ -49,8 +49,10 @@ checker, and gives a readable dashboard.
 6. **Hand over**: the path of `target/pm_<name>-1.0.0.tar.gz` and the deploy steps from
    `docs/04-validate-and-deploy.md`. Write a short `README.md` in the package (data source, columns, how tested).
 
-A new aggregate upload **replaces** the custom content that was loaded before. If the user already runs other
-custom KPIs, combine all packages into one upload bundle using the pattern in `examples/iosxr-8k-platform`.
+CNC loads only the **highest version per file-name prefix** (`pm_iosxr-...`, `pm_sonic-...`). Packages with the
+same prefix replace each other, so combine them into one upload bundle using the pattern in
+`examples/iosxr-8k-platform`. After the upload and restart, check loading with
+`scripts/cnc-logs.sh <cnc-host> cw-admin <KPI-name>` (see `docs/07-cnc-upload-and-logs.md`).
 
 ## Device profile (customprofile/cisco/*.json)
 
@@ -147,12 +149,15 @@ Parser rules (keep parsers pure functions; the CNC code checker rejects unsafe c
 
 | Symptom | Check |
 |---|---|
-| Another custom KPI stopped after the upload | The new aggregate upload replaced it; re-upload one bundle that contains all packages |
+| Another custom KPI stopped after the upload | Same `pm_<prefix>`: only the highest version loads; re-upload one bundle with all of them |
+| KPI not in the policy list | `scripts/cnc-logs.sh`: zip not under `Latest version`, code checker rejected it, or the service was not restarted |
+| Policy created, nothing collected | `performance-collectors.log`: `Failed to find pollingDetails` means the profile does not match the device |
 | Upload accepted but no data | Profile `configuration` does not match the device; `features` key differs from policy `name`; device lacks gNMI capability or connectivity |
 | Data for some devices only | `productSeries`/`software` values; gNMI not enabled on the device |
 | Parser not running | `cw-performance-service` was not restarted after the upload; wrong `parser` class name |
 | Empty records | CLI text not extracted from `<response>`; gNMI keys/leaf names differ by release (save a real response and re-test) |
 | Slow History page | Too many series or legacy rows (see "Dashboard rules") |
 
-More detail: `docs/02-package-anatomy.md`, `docs/03-collectors.md`, `docs/04-validate-and-deploy.md` and
+More detail: `docs/02-package-anatomy.md`, `docs/03-collectors.md`, `docs/04-validate-and-deploy.md`,
+`docs/07-cnc-upload-and-logs.md` (logs to check on CNC) and
 `docs/05-lessons-learned.md`. Working references: `templates/` and `examples/`.

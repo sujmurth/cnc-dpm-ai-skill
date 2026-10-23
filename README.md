@@ -56,7 +56,10 @@ scripts/preflight.sh templates/cli
 
 Before uploading, `scripts/preflight.sh packages/<name>` must end with `PREFLIGHT PASSED`. Then upload
 `packages/<name>/target/pm_<name>-1.0.0.tar.gz` to CNC. See
-[docs/04-validate-and-deploy.md](docs/04-validate-and-deploy.md).
+[docs/04-validate-and-deploy.md](docs/04-validate-and-deploy.md). After the upload and restart, check that
+CNC loaded it with `scripts/cnc-logs.sh <cnc-host> cw-admin <KPI-name>`. This is a read-only report of the
+package loader, code checker, profile status and policy scheduling logs; see
+[docs/07-cnc-upload-and-logs.md](docs/07-cnc-upload-and-logs.md).
 
 ## Documentation
 
@@ -69,6 +72,8 @@ package, and the tests that must pass before upload.
 4. [Validate and deploy](docs/04-validate-and-deploy.md)
 5. [Lessons learned](docs/05-lessons-learned.md): dashboard performance and data-quality pitfalls
 6. [Dependencies](docs/06-dependencies.md): what is open source and what is Cisco proprietary
+7. [Upload to CNC and logs to check](docs/07-cnc-upload-and-logs.md): how CNC loads packages, log files,
+   symptom-to-log table
 
 ## Status
 
